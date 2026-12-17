@@ -5,13 +5,11 @@ public:
         int cnt = 0;
         unordered_map<int,int>mp;
         for(int i = 0;i < n;i++){
-            int r1 = nums[i] + k;
-            int r2 = nums[i] - k;
 
-            cnt+= mp[r1];
-            cnt+= mp[r2];
+            cnt+= mp[nums[i] + k];
+            cnt+= mp[nums[i] - k];
 
-            mp[nums[i]] = mp[nums[i]] + 1;
+            mp[nums[i]]++;
         }
         return cnt;
     }
